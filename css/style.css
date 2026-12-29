@@ -40,6 +40,13 @@ svg{width:26px;height:26px;fill:none;stroke:currentColor;stroke-width:2;stroke-l
 #namer .act{display:grid;grid-template-columns:1fr 1.4fr;gap:8px;margin-top:14px}
 #namer .act button{height:48px;border-radius:18px;font-weight:700}
 #namer .act [type=submit]{background:var(--ink);color:#fff}
+#bye{position:fixed;inset:0;z-index:20;display:grid;place-items:center;align-content:center;text-align:center;padding:24px;color:#fff;touch-action:none}
+#bye[hidden]{display:none}
+#bye div{opacity:0;transition:opacity .5s;pointer-events:none}
+#bye.end div{opacity:1;pointer-events:auto}
+#bye h2{margin:0 0 6px;font-size:30px;line-height:1.1}
+#bye p{margin:0 auto 22px;max-width:19em;font-size:17px}
+#bye button{height:52px;padding:0 28px;border-radius:20px;background:#fff;color:var(--ink);font-weight:700;font-size:18px}
 /* dört düğme telefonda iki sıraya iner */
 .top{flex-wrap:wrap;justify-content:flex-end}
 .top button[hidden]{display:none}

@@ -604,7 +604,7 @@ const live=dt=>{const h=hostOf();
 const toWorldX=(o,i)=>_a.fromArray(i.d).applyQuaternion(o.rot.quaternion).x;
 
 /* ---------- Mazaka'nın şakası: ekrana kartopu ---------- */
-const TAUNT=['Hey, bana dokunmak istemezsin!','Sana söylemiştim!','Gıdıklanıyorum, yapma!','Bir tane daha ister misin?'];
+const TAUNT=['Hey, bana dokunmak istemezsin!','Sana söylemiştim!','Gıdıklanıyorum, yapma!','Bir tane daha ister misin?','Bak, bir daha dokunursan sayfayı kapatırım!'];
 let jk=null,taunt=0,jolt=0;const sp=$('splat'),sx2=sp.getContext('2d'),snowball=new T.Mesh(ballGeo[0],snowMat);snowball.castShadow=true;snowball.visible=false;S.add(snowball);
 const armOf=h=>[h.on,h].flatMap(o=>o.items.filter(i=>i.t=='arm'||i.t=='mit').map(i=>[o,i]))[0];
 /* ekrana yapışan karın yükseklik haritası ve ışığı */
@@ -617,7 +617,17 @@ const makeSplat=()=>{const w=Math.round(clamp(innerWidth*.6,200,760)),h=Math.rou
   for(let j=0;j<h;j++)for(let i=0;i<w;i++){const k=j*w+i,gx=H_[k+(i<w-2?2:0)]-H_[k-(i>1?2:0)],gy=H_[k+(j<h-2?2*w:0)]-H_[k-(j>1?2*w:0)],l=clamp(.80-gx*1.5-gy*2.1,.0,1.08),o=k*4;out.data[o]=clamp(150+l*108,0,255);out.data[o+1]=clamp(168+l*92,0,255);out.data[o+2]=clamp(212+l*46,0,255)}
   const off=new Float32Array(w);for(let i=0;i<w;i++)off[i]=.78+.17*Math.sin(i/w*4.3+taunt)+.07*Math.sin(i/w*9.7+taunt*2);
   return{w,h,H:H_,out,c,x,off,t:0}};
-const prank=()=>{const h=hostOf();if(!h||jk)return;h.wave=0;speak(TAUNT[taunt%TAUNT.length],6.2);lines=[];taunt++;jk={h,t:0,s:0};setTimeout(()=>{if(jk&&!jk.sp)jk.sp=makeSplat()},60)};
+/* altıncı dokunuşta sayfayı kapatır: sekme kapanmazsa sahne Mazaka'nın üstüne doğru daralır */
+let taps=0,bye=0,shut=0;const byeEl=$('bye');
+const leave=h=>{shut=1;bye=0;save();h.wave=2.6;speak('Evet, bu kadar kar yeterli!',9);lines=[];byeEl.classList.remove('end');byeEl.style.background='none';byeEl.hidden=false};
+const closing=dt=>{if(shut!=1&&shut!=3)return;bye+=dt;const back=shut==3,u=clamp(back?1-bye/.8:(bye-2.3)/1.1,0,1),h=hostOf();if(u<=0&&!back)return;
+  if(h)_h.copy(h.p).project(cam);else _h.set(0,0,0);const X=(_h.x+1)/2*innerWidth,Y=(1-_h.y)/2*innerHeight,q=Math.hypot(innerWidth,innerHeight)*Math.pow(1-u,1.7);
+  if(back)lampTo=1;else if(u>.05)lampTo=0;
+  byeEl.style.background=u>=1?'#151e38':`radial-gradient(circle at ${X}px ${Y}px,transparent ${q}px,#151e38 ${q+2}px)`;
+  if(!back&&u>=1){shut=2;if(crG)crG.gain.value=0;byeEl.classList.add('end');$('again').focus({preventScroll:true});try{window.close()}catch(e){}}
+  if(back&&u<=0){shut=0;byeEl.hidden=true;const m=hostOf();if(m){m.wave=2.6;speak('Yine mi sen? Hadi gel, oynayalım!')}}};
+$('again').onclick=()=>{if(shut!=2)return;taps=taunt=0;bubT=0;bub.classList.remove('on');bye=0;shut=3;byeEl.classList.remove('end')};
+const prank=()=>{const h=hostOf();if(!h||jk||shut)return;if(++taps>=6)return leave(h);h.wave=0;speak(TAUNT[taunt%TAUNT.length],6.2);lines=[];taunt++;jk={h,t:0,s:0};setTimeout(()=>{if(jk&&!jk.sp)jk.sp=makeSplat()},60)};
 const joke=dt=>{if(!jk)return;jk.t+=dt;const W_=.62,F=.46;
   if(jk.s==0){ // kolunu kaldırıp fırlatıyor
     const a=balls.includes(jk.h)&&jk.h.on&&armOf(jk.h),u=jk.t/W_;jk.arm=u<.75?1.15*Math.sin(u/.75*1.57):1.15-2.0*(u-.75)/.25;snowball.visible=true;
@@ -662,7 +672,7 @@ const step=dt=>{clock+=dt;U.uT.value=clock;const m=MODES[mode],k=1-Math.exp(-dt*
   S.userData.erciyes.material.opacity=clamp(1.02-(S.fog.density-.030)*30,.3,1);
   fU.uDen.value=den;const o=fU.uOff.value;o.x+=(wind+gust)*dt*sp;o.y-=fall*dt*sp;
   cover=Math.min(1,cover+rate*dt*3);U.uCover.value=cover;for(const c of caps)c.scale.y=c.userData.h*(.25+cover*1.05)*c.userData.s;
-  snowfall(dt);physics(dt);things(dt);signs(dt);live(dt);joke(dt);
+  snowfall(dt);physics(dt);things(dt);signs(dt);live(dt);joke(dt);closing(dt);
   for(const b of balls)for(const i of b.items){const c=i.o.userData.cap;if(c)c.scale.y=Math.min(.34,c.scale.y+rate*dt*1.6)}
   for(let i=0;i<PN;i++)if(pl[i]>0){pl[i]-=dt*1.2;const q=i*3;pv[q+1]-=3.6*dt;const f=Math.exp(-dt*2);pv[q]=pv[q]*f+gust*dt;pv[q+2]*=f;pp[q]+=pv[q]*dt;pp[q+1]+=pv[q+1]*dt;pp[q+2]+=pv[q+2]*dt;if(pl[i]<=0)pp[q+1]=-50}
   S.userData.dust.attributes.position.needsUpdate=S.userData.dust.attributes.l.needsUpdate=true;
@@ -672,7 +682,7 @@ const step=dt=>{clock+=dt;U.uT.value=clock;const m=MODES[mode],k=1-Math.exp(-dt*
   const s=calm?0:1;cam.position.set(Math.sin(clock*.11)*.16*s,2.62+Math.sin(clock*.17)*.05*s,7.0);cam.lookAt(look.set(0,1.32,-1.2));if(jolt>.01){jolt*=Math.exp(-dt*6);cam.rotateZ(Math.sin(clock*38)*.018*jolt);cam.rotateX(Math.sin(clock*31)*.012*jolt)}
 };
 let last=0,slow=0,nf=0,stop=false;
-const loop=t=>{if(stop)return;requestAnimationFrame(loop);const raw=(t-last)/1000||.016;last=t;if(raw>.5)return;step(clamp(raw,.004,.05));R.render(S,cam);
+const loop=t=>{if(stop)return;requestAnimationFrame(loop);const raw=(t-last)/1000||.016;last=t;if(raw>.5||shut==2)return;step(clamp(raw,.004,.05));R.render(S,cam);
   if(++nf>40){slow=slow*.95+raw*.05;if(nf>110&&slow>1/38&&dpr>1){dpr=Math.max(1,dpr-.3);fit();nf=0;slow=0}}};
 document.addEventListener('visibilitychange',()=>{if(document.hidden)save()});
 cv.addEventListener('webglcontextlost',e=>e.preventDefault());
