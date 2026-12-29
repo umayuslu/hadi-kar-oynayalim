@@ -1,0 +1,13 @@
+{
+  "name": "Hadi kar oynayalım",
+  "short_name": "Kar",
+  "lang": "tr",
+  "start_url": "./",
+  "display": "standalone",
+  "background_color": "#5570a6",
+  "theme_color": "#5570a6",
+  "icons": [
+    {"src": "img/ikon-180.png", "sizes": "180x180", "type": "image/png"},
+    {"src": "img/ikon-512.png", "sizes": "512x512", "type": "image/png"}
+  ]
+}
