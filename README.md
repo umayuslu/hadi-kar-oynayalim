@@ -16,7 +16,7 @@ Tarayıcıda çalışan 3B kar sahnesi. Telefonda parmakla, bilgisayarda fareyle
 - Kar yoğunluğunu değiştir: hafif, lapa lapa, tipi.
 - Fotoğraf düğmesiyle resmini kaydet ya da paylaş.
 
-Yaptığın kardan adam o cihazın tarayıcısında saklanır.
+Yapılanlar saklanmaz: sayfa her yenilendiğinde sahne sıfırdan başlar. Beğendiğin hali fotoğraf düğmesiyle kaydedebilirsin.
 
 ## Bilgisayarında çalıştırma
 
