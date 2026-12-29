@@ -356,7 +356,7 @@ const knit=(a,b)=>{const c=document.createElement('canvas');c.width=128;c.height
   x.lineWidth=3;for(let j=0;j<16;j++)for(let i=0;i<16;i++){x.strokeStyle='rgba(0,0,0,.28)';x.beginPath();x.moveTo(i*8,j*8);x.lineTo(i*8+4,j*8+7);x.lineTo(i*8+8,j*8);x.stroke();x.strokeStyle='rgba(255,255,255,.16)';x.lineWidth=1.5;x.beginPath();x.moveTo(i*8+1,j*8-2);x.lineTo(i*8+4,j*8+4);x.stroke();x.lineWidth=3}
   const t=new T.CanvasTexture(c);t.colorSpace=T.SRGBColorSpace;t.wrapS=t.wrapT=T.RepeatWrapping;t.anisotropy=4;return t};
 const M_={felt:mat({color:'#1b1c22',roughness:.85},.9),band:mat({color:'#b3142f',roughness:.7},.3),carrot:mat({color:'#f06a14',roughness:.6},.14),coal:mat({color:'#121318',roughness:.42},.12),bark:mat({color:'#4a3223',roughness:.95},.7),
-  scarf:mat({map:knit('#b8142f','#f4ece2'),roughness:.95,side:T.DoubleSide},.12),cap:mat({map:(()=>{const t=knit('#1f6484','#f1ede6');t.repeat.set(5,2);return t})(),roughness:.95},.32),wool:mat({color:'#f1ede6',roughness:1},.5),eye:new T.MeshStandardMaterial({color:'#0e0f14',roughness:.18}),dot:new T.MeshBasicMaterial({color:'#fff',toneMapped:false}),frame:mat({color:'#a8742a',roughness:.35,metalness:.55},.05),lens:new T.MeshStandardMaterial({color:'#dfeaff',transparent:true,opacity:.16,roughness:.1,depthWrite:false}),hair:mat({color:'#4b3226',roughness:.9},.06),mit:mat({color:'#1f6484',roughness:.95},.15)};
+  scarf:mat({map:knit('#b8142f','#f4ece2'),roughness:.95,side:T.DoubleSide},.12),cap:mat({map:(()=>{const t=knit('#1f6484','#f1ede6');t.repeat.set(5,2);return t})(),roughness:.95},.32),wool:mat({color:'#f1ede6',roughness:1},.5),eye:new T.MeshStandardMaterial({color:'#0e0f14',roughness:.18}),dot:new T.MeshBasicMaterial({color:'#fff',toneMapped:false}),mit:mat({color:'#1f6484',roughness:.95},.15)};
 const lathe=(pts,n=36)=>new T.LatheGeometry(pts.map(a=>new T.Vector2(...a)),n);
 const model=t=>{const g=new T.Group();
   if(t=='hat'){const b=mesh(lathe([[0,.02],[.60,.0],[.86,.05],[.88,.09],[.84,.12],[.58,.09],[.555,.2],[.56,.6],[.60,.92],[.585,.96],[.5,.975],[0,.95]],40),M_.felt,0,0,0,g);const a=b.geometry.attributes.position;for(let i=0;i<a.count;i++){const x=a.getX(i),d=Math.hypot(x,a.getZ(i));if(d>.62)a.setY(i,a.getY(i)+x*x*.10)}b.geometry.computeVertexNormals();
@@ -367,10 +367,6 @@ const model=t=>{const g=new T.Group();
     const q=new T.IcosahedronGeometry(.25,5),b=q.attributes.position;for(let i=0;i<b.count;i++){const k=1+.10*Math.sin(b.getX(i)*61)*Math.sin(b.getY(i)*57)+.08*Math.sin(b.getZ(i)*70);b.setXYZ(i,b.getX(i)*k,b.getY(i)*k,b.getZ(i)*k)}q.computeVertexNormals();mesh(q,M_.wool,0,1.04,0,g)}
   if(t=='nose'){const q=new T.CylinderGeometry(.018,.165,.98,18,26),a=q.attributes.position;for(let i=0;i<a.count;i++){const f=a.getY(i)/.98+.5,k=1+.05*Math.sin(f*47)+.03*Math.sin(f*19+a.getX(i)*9);a.setXYZ(i,a.getX(i)*k+.10*f*f,a.getY(i)+.49,a.getZ(i)*k)}q.computeVertexNormals();mesh(q,M_.carrot,0,-.08,0,g)}
   if(t=='coal'){const q=new T.IcosahedronGeometry(.115,1),a=q.attributes.position;for(let i=0;i<a.count;i++){const k=1+.22*Math.sin(a.getX(i)*60+2)*Math.cos(a.getZ(i)*50+a.getY(i)*40);a.setXYZ(i,a.getX(i)*k,a.getY(i)*k*.8,a.getZ(i)*k)}q.computeVertexNormals();mesh(q,M_.coal,0,.03,0,g).rotation.y=rnd(6)}
-  if(t=='glass'){const f=M_.frame;for(const k of[-1,1]){const l=mesh(new T.TorusGeometry(.215,.026,10,40),f,k*.275,0,.075,g);l.rotation.y=k*.24;const c=mesh(new T.CircleGeometry(.205,28),M_.lens,k*.275,0,.078,g);c.rotation.y=k*.24;c.castShadow=c.receiveShadow=false;
-      const a=mesh(new T.CylinderGeometry(.018,.018,.42,8),f,k*.60,.03,-.09,g);a.rotation.set(0,k*.62,Math.PI/2)}
-    mesh(new T.TorusGeometry(.07,.021,8,16,Math.PI),f,0,.0,.115,g)}
-  if(t=='stache')for(const k of[-1,1]){const c=new T.CatmullRomCurve3([[0,.015,.03],[.13,-.045,.055],[.29,-.05,.03],[.42,.03,-.02],[.45,.12,-.03]].map(q=>new T.Vector3(q[0]*k,q[1],q[2]))),q=new T.TubeGeometry(c,30,.075,12),a=q.attributes.position,u=q.attributes.uv,v=new T.Vector3(),o=new T.Vector3();for(let i=0;i<a.count;i++){const f=clamp(u.getX(i),0,1);c.getPointAt(f,o);v.fromBufferAttribute(a,i).sub(o).multiplyScalar((.72+.42*Math.sin(f*2.6))*(1-f*f*.93)*(1+.13*Math.sin(u.getY(i)*75))).add(o);a.setXYZ(i,v.x,v.y,v.z)}q.computeVertexNormals();mesh(q,M_.hair,0,0,0,g)}
   if(t=='eye'){const q=mesh(new T.SphereGeometry(.098,20,16),M_.eye,0,0,0,g);q.scale.set(1,1.12,.62);mesh(new T.SphereGeometry(.026,10,8),M_.dot,-.032,.042,.053,g).castShadow=false}
   if(t=='mit'){const c=model('arm');c.children.slice(1,3).forEach(o=>c.remove(o));g.add(c);const q=new T.SphereGeometry(.2,20,16);q.scale(.82,1.12,.5);mesh(q,M_.mit,.02,1.62,.03,g);const h=mesh(new T.SphereGeometry(.085,12,10),M_.mit,-.17,1.56,.05,g);h.scale.set(1.25,.95,.8);h.rotation.z=.6;mesh(new T.CylinderGeometry(.125,.125,.11,18),M_.wool,.03,1.40,.02,g)}
   if(t=='arm'){const tube=(pts,r0)=>{const c=new T.CatmullRomCurve3(pts.map(p=>new T.Vector3(...p))),q=new T.TubeGeometry(c,18,r0,7),a=q.attributes.position,u=q.attributes.uv,v=new T.Vector3(),o=new T.Vector3();for(let i=0;i<a.count;i++){c.getPointAt(clamp(u.getX(i),0,1),o);v.fromBufferAttribute(a,i).sub(o).multiplyScalar((1-.62*u.getX(i))*(1+.16*Math.sin(u.getX(i)*31))).add(o);a.setXYZ(i,v.x,v.y,v.z)}q.computeVertexNormals();mesh(q,M_.bark,0,0,0,g)};
@@ -389,7 +385,7 @@ const scarfGeo=b=>{const g=new T.Group(),q=b.on,rR=q?q.r/b.r:1,D=q?(1+rR)*.80:0;
   return g};
 const scarves=()=>{for(const b of balls)for(const it of b.items)if(it.t=='scarf'){b.g.remove(it.o);it.o=scarfGeo(b);it.o.rotation.y=it.yaw;b.g.add(it.o)}};
 const Yv=new T.Vector3(0,1,0),_a=new T.Vector3(),_b=new T.Vector3(),_q=new T.Quaternion();
-const SINK={hat:.80,cap:.30,nose:.98,coal:.985,arm:1,mit:1,glass:1.05,stache:1.05,eye:1.075},FLAT={glass:1,stache:1,eye:1},OWN={eye:1,scarf:1,glass:1,stache:1,mit:1},_x=new T.Vector3(),_y=new T.Vector3(),_m=new T.Matrix4();
+const SINK={hat:.80,cap:.30,nose:.98,coal:.985,arm:1,mit:1,eye:1.075},FLAT={eye:1},OWN={eye:1,scarf:1,mit:1},_x=new T.Vector3(),_y=new T.Vector3(),_m=new T.Matrix4();
 const orient=(o,t,d,lift)=>{o.position.copy(d).multiplyScalar(SINK[t]);_b.copy(d);if(FLAT[t]){_b.normalize();_x.crossVectors(lift,_b).normalize();_y.crossVectors(_b,_x);o.quaternion.setFromRotationMatrix(_m.makeBasis(_x,_y,_b));return}if(t=='arm'||t=='mit')_b.add(lift);o.quaternion.setFromUnitVectors(Yv,_b.normalize())};
 const toLocal=(b,d)=>d.applyQuaternion(_q.copy(b.rot.quaternion).invert());
 const attach=(b,t,d,s=1)=>{ // d: dünya yönü
@@ -550,14 +546,15 @@ const snowfall=dt=>{const n=Math.ceil(H/6),rep=CELL*.85;const a=row,b=Math.min(H
 const state=()=>({v:2,balls:balls.map(b=>({n:b.name||'',h:b.host?1:0,x:+b.p.x.toFixed(3),z:+b.p.z.toFixed(3),r:+b.r.toFixed(3),q:b.rot.quaternion.toArray().map(n=>+n.toFixed(4)),on:b.on?balls.indexOf(b.on):-1,it:b.items.map(i=>i.t=='scarf'?{t:i.t,yaw:i.yaw}:{t:i.t,d:i.d,l:i.l,s:i.s})}))});
 const load=s=>{clearAll();
   s.balls.forEach(o=>{const b=mk(o.x,o.z,o.r);b.rot.quaternion.fromArray(o.q);b.name=o.n||'';b.host=!!o.h});
-  s.balls.forEach((o,i)=>{const b=balls[i];if(o.on>=0)b.on=balls[o.on];for(const it of o.it){if(it.t=='scarf')b.items.push({t:'scarf',yaw:it.yaw,o:new T.Group()});else{const m=model(it.t);orient(m,it.t,_a.fromArray(it.d).clone(),new T.Vector3().fromArray(it.l));m.scale.setScalar(it.s);b.rot.add(m);b.items.push({...it,o:m})}}});
-  for(let n=0;n<4;n++)balls.forEach(b=>{if(b.on)b.p.copy(seat(b))});balls.forEach(place);scarves();settle()};
+  s.balls.forEach((o,i)=>{const b=balls[i];if(o.on>=0)b.on=balls[o.on];for(const it of o.it){if(it.t=='glass'||it.t=='stache'){b.oldFace=1;continue}if(it.t=='scarf')b.items.push({t:'scarf',yaw:it.yaw,o:new T.Group()});else{const m=model(it.t);orient(m,it.t,_a.fromArray(it.d).clone(),new T.Vector3().fromArray(it.l));m.scale.setScalar(it.s);b.rot.add(m);b.items.push({...it,o:m})}}});
+  for(let n=0;n<4;n++)balls.forEach(b=>{if(b.on)b.p.copy(seat(b))});balls.forEach(place);scarves();balls.forEach(b=>{if(b.oldFace&&b.host)hostFace(b)});settle()};
 const settle=()=>balls.forEach(b=>{if(!b.on){carve(b,b.p.x,b.p.z);for(let i=0;i<10;i++)blob(b.p.x+Math.cos(i*.628)*b.r*.72,b.p.z+Math.sin(i*.628)*b.r*.72,.17,.0011)}});
 const save=()=>{try{localStorage.setItem('kar-v1',JSON.stringify(state()))}catch(e){}};
 const said=new Set();
 /* Mazaka: sitenin ev sahibi */
+const hostFace=c=>{for(const t of['eye','nose','coal'])drop(c,t);for(const k of[-1,1])attach(c,'eye',face(c,k*.30,.17),1.25);attach(c,'nose',face(c,0,-.04),.8);for(let i=-2;i<=2;i++)attach(c,'coal',face(c,i*.19,-.42+i*i*.045),.68)};
 const demo=(x=-.64,z=-.95)=>{const a=mk(x,z,.49),b=mk(x,z,.38),c=mk(x,z,.305);b.on=a;c.on=b;b.p.copy(seat(b));c.p.copy(seat(c));balls.forEach(place);c.host=true;c.name='Mazaka';
-  attach(c,'cap',face(c,.25,1.40));attach(c,'eye',face(c,.27,.19));attach(c,'eye',face(c,-.27,.19));attach(c,'glass',face(c,0,.20));attach(c,'nose',face(c,0,-.02),.55);attach(c,'stache',face(c,0,-.24));attach(c,'scarf',face(c,0,0));
+  attach(c,'cap',face(c,.25,1.40));hostFace(c);attach(c,'scarf',face(c,0,0));
   for(const e of[.34,.02])attach(b,'coal',face(b,0,e),1);attach(b,'mit',face(b,1.42,.25),.92);attach(b,'mit',face(b,-1.42,.12),.92);settle();pl.fill(0);crT=0};
 /* eski kayıtta Mazaka yoksa: ilk örnek kardan adamın yerine ya da boş bir yere gelsin */
 const invite=()=>{const old=balls.find(b=>!b.on&&Math.hypot(b.p.x+.62,b.p.z+.95)<.03&&size(b)==3);if(old)stackOf(old).reverse().forEach(kill);
