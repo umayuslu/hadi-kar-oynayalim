@@ -4,11 +4,11 @@
 <meta charset="utf-8">
 <title>Hadi kar oynayalım</title>
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,viewport-fit=cover">
-<meta name="description" content="Kar topla, kardan adam yap, çamları silkele. Arkada Erciyes.">
+<meta name="description" content="Mazaka ile tanış, ona arkadaşlar yap, adlarını koy. Arkada Erciyes.">
 <meta name="theme-color" content="#5570a6">
 <meta property="og:type" content="website">
 <meta property="og:title" content="Hadi kar oynayalım">
-<meta property="og:description" content="Kar topla, kardan adam yap, çamları silkele. Arkada Erciyes.">
+<meta property="og:description" content="Mazaka ile tanış, ona arkadaşlar yap, adlarını koy. Arkada Erciyes.">
 <meta property="og:url" content="https://umayuslu.github.io/hadi-kar-oynayalim/">
 <meta property="og:image" content="https://umayuslu.github.io/hadi-kar-oynayalim/img/onizleme.jpg">
 <meta property="og:image:width" content="1200">
@@ -25,7 +25,7 @@
 <canvas id="c" aria-label="Kar yağan bir akşam sahnesi. Sürükleyerek kartopu yuvarlanır."></canvas>
 
 <header>
-  <div><h1>Hadi kar oynayalım</h1><p id="hint">Parmağınla karı yuvarla, topları üst üste koy.</p></div>
+  <div><h1>Hadi kar oynayalım</h1><p id="hint"></p></div>
   <div class="top">
     <button id="amount" aria-label="Kar yoğunluğu"><svg viewBox="0 0 24 24"><path d="M12 3v18M4.2 7.5l15.6 9M19.8 7.5l-15.6 9M9.5 4.5 12 7l2.5-2.5M9.5 19.5 12 17l2.5 2.5"/></svg></button>
     <button id="sound" aria-label="Ses" aria-pressed="true"><svg viewBox="0 0 24 24"><path d="M4 9.5v5h3.5L12 18.500v-13L7.500 9.500z"/><path class="on" d="M15.500 9a4 4 0 0 1 0 6M18 6.500a8 8 0 0 1 0 11"/><path class="no" d="m16 9.500 5 5m0-5-5 5"/></svg></button>
@@ -34,6 +34,14 @@
   </div>
 </header>
 
+<canvas id="splat" hidden aria-hidden="true"></canvas>
+<div id="bubble" role="status"><span></span><i></i></div>
+<div id="namer" role="dialog" aria-labelledby="namel"><form autocomplete="off">
+  <label id="namel" for="nick">Adı ne olsun?</label>
+  <input id="nick" maxlength="14" enterkeyhint="done" autocapitalize="words" spellcheck="false">
+  <div class="sug"><button type="button">Pamuk</button><button type="button">Ayaz</button><button type="button">Lapa</button><button type="button">Tombik</button></div>
+  <div class="act"><button type="button" id="nocan">Vazgeç</button><button type="submit">Adını koy</button></div>
+</form></div>
 <div id="toast" role="status"><span></span><button></button></div>
 <div id="dock">
   <div class="tools">

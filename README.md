@@ -6,6 +6,8 @@ Tarayıcıda çalışan 3B kar sahnesi. Telefonda parmakla, bilgisayarda fareyle
 
 ## Neler yapılıyor
 
+- Sitenin ev sahibi Mazaka seni karşılar. Adı Kayseri'nin eski adından gelir. Üstüne dokunursan ekrana kartopu atar.
+- Yaptığın kardan adamın önündeki tabelaya dokunup adını koy.
 - Karı sürükleyip top yuvarla, topları üst üste koyup kardan adam yap.
 - Şapka, bere, havuç, kömür, atkı ve kol tak. Dokununca kendisi takılır, sürükleyince istediğin yere gider.
 - Süpür aracıyla karı kenara it, altından taş zemin çıksın.
